@@ -20,6 +20,12 @@
 
   const MISSION_IDS = ['first_load', 'edge_master', 'oops_rescue', 'big_ship', 'salty_magic'];
 
+  // Schoolwijs SDK (optional): inside the speler it records milestones and progress.
+  const schoolwijs = global.Schoolwijs ? global.Schoolwijs.connect() : null;
+  function withSchoolwijs(fn) {
+    if (schoolwijs) schoolwijs.then(fn).catch((err) => console.warn('Schoolwijs:', err));
+  }
+
   function d() {
     return I18n.dict();
   }
@@ -412,11 +418,21 @@
   function earnMission(id) {
     if (state.completedMissions.has(id)) return;
     state.completedMissions.add(id);
+    reportMission(id);
     dom.missionsCount.textContent = `${state.completedMissions.size}/${MISSION_IDS.length}`;
     AudioFX.fanfare();
     const m = d().missions[id];
     if (m) showStarToast(d().starEarned(m.title));
     renderMissionsModal();
+  }
+
+  function reportMission(id) {
+    const done = state.completedMissions.size;
+    withSchoolwijs(async (sw) => {
+      sw.progress(done, MISSION_IDS.length);
+      await sw.evidence.milestone(id);
+      if (done === MISSION_IDS.length) await sw.evidence.complete();
+    });
   }
 
   function triggerSplash(strength) {
@@ -1215,4 +1231,9 @@
   state.beakerShownL = initEv.displacedL;
   applyLanguage();
   global.requestAnimationFrame(animate);
+
+  withSchoolwijs((sw) => {
+    sw.progress(state.completedMissions.size, MISSION_IDS.length);
+    sw.ready();
+  });
 })(window);
