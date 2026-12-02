@@ -320,11 +320,15 @@
     },
   };
 
-  let currentLang = 'nl';
-  try {
-    const saved = global.localStorage && global.localStorage.getItem('archimedesBoatLabLang');
-    if (saved && STRINGS[saved]) currentLang = saved;
-  } catch (_) {}
+  function readSavedLang() {
+    try {
+      const saved = global.localStorage && global.localStorage.getItem('archimedesBoatLabLang');
+      if (saved && STRINGS[saved]) return saved;
+    } catch (_) {}
+    return null;
+  }
+
+  let currentLang = readSavedLang() || 'nl';
 
   function getLang() {
     return currentLang;
