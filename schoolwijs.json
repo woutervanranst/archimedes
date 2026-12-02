@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "archimedes",
+  "title": "Archimedes' Botenlab",
+  "summary": "Laad een boot vol en ontdek wanneer ze blijft drijven en wanneer ze zinkt.",
+  "description": "Een speels botenlab over de wet van Archimedes. Leerlingen kiezen een boot en een vloeistof, laden er spulletjes in en zien in een maatbeker hoeveel water de boot opzij duwt. Een weegschaal vergelijkt het gewicht omlaag met de duwkracht van het water omhoog. Vijf ontdekkingsmissies dagen hen uit om te laten zinken, te redden en te vergelijken.",
+  "languages": ["nl", "en"],
+  "grades": ["3", "4"],
+  "subjects": ["wereldorientatie"],
+  "duration": "10-20 min",
+  "modes": ["learner", "classroom"],
+  "uses": ["storage"],
+  "skills": {
+    "drijven-zinken": { "label": "Drijven en zinken", "goals": ["wo.wetenschap.drijven-zinken"] }
+  },
+  "milestones": {
+    "first_load": "Eerste Lading: een spulletje in de boot zetten",
+    "edge_master": "Precies op het Randje: een boot in zoet water tot het maximum laden",
+    "oops_rescue": "Blub blub & Redding: een gezonken boot weer laten drijven",
+    "big_ship": "Groot Schip, Grote Schat: minstens 14 kg lading in het vrachtschip",
+    "salty_magic": "Wonder van de Zoute Zee: een gezonken boot laten drijven in zout water"
+  },
+  "authors": ["Wouter Van Ranst"],
+  "license": "CC-BY-NC-4.0",
+  "source": { "repo": "https://github.com/schoolwijs/app-archimedes" }
+}
