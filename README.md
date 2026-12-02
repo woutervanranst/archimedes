@@ -39,6 +39,23 @@ Of start een lokale webserver:
 python3 -m http.server 8000
 ```
 
+## 🏫 Op Schoolwijs
+
+Deze app draait als minisite op het Schoolwijs-platform (manifest: [`schoolwijs.json`](schoolwijs.json)).
+Ze laadt de SDK via `/_sdk/v1.js`, maar werkt ook zonder: standalone gedraagt het spel zich zoals hierboven.
+Binnen de Schoolwijs-speler gebruikt ze deze primitives:
+
+- `Schoolwijs.connect()` en `sw.ready()`: verbinden en het laadscherm van de speler verbergen;
+- `sw.evidence.milestone(id)` voor elk van de 5 ontdekkingsmissies (`first_load`, `edge_master`, `oops_rescue`,
+  `big_ship`, `salty_magic`), plus `sw.progress(klaar, 5)`;
+- `sw.evidence.complete()` zodra alle missies gehaald zijn;
+- `storage` (via de `localStorage`-shim) om de taalkeuze NL/EN te onthouden; zonder keuze volgt de app de taal van
+  de speler;
+- voorkeuren: geluid uit (`sound`) en minder animatie (`reducedMotion`).
+
+Standalone openen: `open index.html`, of start een lokale webserver zoals hierboven.
+De fonts (Fredoka en Nunito, SIL OFL) staan in `assets/fonts/`, zodat er geen externe verzoeken nodig zijn.
+
 ## 📄 Licentie
 
 Gelicentieerd onder [CC BY-NC 4.0](LICENSE).
